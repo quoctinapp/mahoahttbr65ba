@@ -1,28 +1,40 @@
-# Quản lý người dùng — lưu trữ mã hoá Base64
+# Mã hoá chuỗi theo bảng ký tự tuỳ chỉnh
 
-Ứng dụng web nhỏ quản lý danh sách người dùng (thêm, tìm, sửa, xoá) chạy hoàn toàn ở trình duyệt. Dữ liệu được lưu trong `localStorage` và mã hoá bằng **Base64** trước khi lưu, giải mã khi hiển thị. Đây là bài tập thực hành thao tác DOM và lưu trữ phía máy khách.
+Công cụ web mã hoá một chuỗi văn bản bằng **bảng thay thế ký tự** do người dùng tự định nghĩa. Bạn nhập chuỗi cần mã hoá và tải lên một file cấu hình `.json` ánh xạ từng ký tự sang ký tự khác; công cụ thay thế theo bảng đó và hiển thị kết quả kèm hiệu ứng gõ chữ. Chạy hoàn toàn trong trình duyệt, không gửi dữ liệu đi đâu.
 
-## Tính năng
+## Cách dùng
 
-- Thêm người dùng với các trường: tên, email, mật khẩu, chức vụ, trạng thái, số điện thoại.
-- Hiển thị danh sách, tìm theo tên, cập nhật và xoá.
-- Mỗi giá trị được mã hoá Base64 (`btoa`/`atob`) trước khi ghi vào `localStorage`.
+1. Mở `index.html` bằng trình duyệt.
+2. Nhập chuỗi cần mã hoá vào ô văn bản.
+3. Tải lên một file `.json` chứa bảng ánh xạ ký tự (xem `sample.json` làm mẫu).
+4. Bấm **Done** để xem chuỗi đã mã hoá.
 
-> Lưu ý: Base64 chỉ là mã hoá chuyển dạng, **không phải bảo mật**. Không dùng cho mật khẩu thật.
+Bấm biểu tượng ⚠️ ở góc để mở phần "Cách sử dụng" ngay trong trang.
 
-## Chạy thử
+## File cấu hình JSON
 
-Mở `index.html` bằng trình duyệt là chạy được, không cần cài gì.
+Mỗi khoá là ký tự gốc, mỗi giá trị là ký tự thay thế. Ví dụ (trích `sample.json`):
+
+```json
+{
+  "q": "!",
+  "w": "@",
+  "e": "#"
+}
+```
+
+Tự đổi bảng này để có kiểu mã hoá theo ý riêng.
 
 ## Cấu trúc
 
 ```
-├── index.html     # giao diện và biểu mẫu
-├── style.css      # giao diện
-├── script.js      # thêm/tìm/sửa/xoá, mã hoá Base64, localStorage
-└── *.jpg          # ảnh nền
+├── index.html     # giao diện công cụ
+├── style.css      # giao diện, ảnh nền
+├── script.js      # đọc file JSON, mã hoá chuỗi, hiệu ứng hiển thị
+├── sample.json    # file bảng ký tự mẫu
+└── pexels-*.jpg   # ảnh nền
 ```
 
 ## Công nghệ
 
-HTML, CSS, JavaScript thuần.
+HTML, CSS, JavaScript thuần (có dùng Font Awesome và jQuery qua CDN).
